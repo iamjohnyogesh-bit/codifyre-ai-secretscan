@@ -1,0 +1,109 @@
+{
+  "files_scanned": 6,
+  "files_skipped": 1,
+  "total_findings": 9,
+  "by_severity": {
+    "critical": 1,
+    "high": 6,
+    "medium": 2,
+    "low": 0
+  },
+  "by_rule": {
+    "private-key": 1,
+    "aws-access-key": 1,
+    "db-url-password": 1,
+    "github-token": 1,
+    "slack-token": 1,
+    "stripe-live-key": 1,
+    "google-api-key": 1,
+    "hardcoded-password": 1,
+    "jwt": 1
+  },
+  "top_files": [
+    [
+      "app/config.py",
+      3
+    ],
+    [
+      "deploy/notify.sh",
+      3
+    ],
+    [
+      "keys/id_rsa",
+      1
+    ],
+    [
+      "app/github.py",
+      1
+    ],
+    [
+      "web/session.js",
+      1
+    ]
+  ],
+  "findings": [
+    {
+      "path": "keys/id_rsa",
+      "line": 1,
+      "rule": "private-key",
+      "severity": "critical",
+      "match": "----***********************----"
+    },
+    {
+      "path": "app/config.py",
+      "line": 2,
+      "rule": "aws-access-key",
+      "severity": "high",
+      "match": "AKIA************2EPF"
+    },
+    {
+      "path": "app/config.py",
+      "line": 3,
+      "rule": "db-url-password",
+      "severity": "high",
+      "match": "JBd0******L8dK"
+    },
+    {
+      "path": "app/github.py",
+      "line": 1,
+      "rule": "github-token",
+      "severity": "high",
+      "match": "ghp_********************************SXpf"
+    },
+    {
+      "path": "deploy/notify.sh",
+      "line": 1,
+      "rule": "slack-token",
+      "severity": "high",
+      "match": "xoxb**********************************wMFL"
+    },
+    {
+      "path": "deploy/notify.sh",
+      "line": 2,
+      "rule": "stripe-live-key",
+      "severity": "high",
+      "match": "sk_l****************************Qwb8"
+    },
+    {
+      "path": "deploy/notify.sh",
+      "line": 3,
+      "rule": "google-api-key",
+      "severity": "high",
+      "match": "AIza*******************************TAwR"
+    },
+    {
+      "path": "app/config.py",
+      "line": 4,
+      "rule": "hardcoded-password",
+      "severity": "medium",
+      "match": "Lzdo********hKtJ"
+    },
+    {
+      "path": "web/session.js",
+      "line": 1,
+      "rule": "jwt",
+      "severity": "medium",
+      "match": "eyJX********************************************************EEtf"
+    }
+  ]
+}
