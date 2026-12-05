@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Codifyre AI - Secretscan</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--mut:#8b949e;--acc:#58a6ff;--bad:#f85149;--warn:#d29922;--ok:#3fb950;--bd:#30363d}
+body.light{--bg:#f6f8fa;--card:#fff;--fg:#1f2328;--mut:#59636e;--acc:#0969da;--bad:#cf222e;--warn:#9a6700;--ok:#1a7f37;--bd:#d0d7de}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd)}
+h1{font-size:18px;margin:0}h2{font-size:13px;margin:0 0 12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+button{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px 12px;cursor:pointer}
+main{padding:24px 28px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px}.wide{grid-column:1/-1}
+.kpis{grid-column:1/-1;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi b{display:block;font-size:24px;margin-top:4px}.muted{color:var(--mut)}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0}.bar span.l{width:150px}.bar i{display:block;height:12px;border-radius:3px;background:var(--acc)}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left}
+td.n,th.n{text-align:right}.critical,.high{color:var(--bad)}.medium{color:var(--warn)}.low{color:var(--ok)}
+code{font-family:ui-monospace,monospace}.scroll{overflow-x:auto}footer{padding:18px 28px;color:var(--mut)}
+</style></head><body>
+<header><h1>Codifyre AI &middot; Secretscan <span class="muted">sample_repo</span></h1><button id="theme-toggle" type="button">Light</button></header>
+<main><section class="kpis"><div class='card kpi'><span class='muted'>Files scanned</span><b>6</b></div><div class='card kpi'><span class='muted'>Files skipped</span><b>1</b></div><div class='card kpi'><span class='muted'>Findings</span><b>9</b></div><div class='card kpi'><span class='muted'>Critical</span><b><span class='critical'>1</span></b></div><div class='card kpi'><span class='muted'>High</span><b><span class='high'>6</span></b></div><div class='card kpi'><span class='muted'>Medium</span><b><span class='medium'>2</span></b></div></section>
+<section class="card"><h2>Findings by rule</h2><div class='bar'><span class='l'>private-key</span><i style='width:224px'></i><b>1</b></div><div class='bar'><span class='l'>aws-access-key</span><i style='width:224px'></i><b>1</b></div><div class='bar'><span class='l'>db-url-password</span><i style='width:224px'></i><b>1</b></div><div class='bar'><span class='l'>github-token</span><i style='width:224px'></i><b>1</b></div><div class='bar'><span class='l'>slack-token</span><i style='width:224px'></i><b>1</b></div><div class='bar'><span class='l'>stripe-live-key</span><i style='width:224px'></i><b>1</b></div><div class='bar'><span class='l'>google-api-key</span><i style='width:224px'></i><b>1</b></div><div class='bar'><span class='l'>hardcoded-password</span><i style='width:224px'></i><b>1</b></div><div class='bar'><span class='l'>jwt</span><i style='width:224px'></i><b>1</b></div></section>
+<section class="card"><h2>Files with most findings</h2><table><tr><td><code>app/config.py</code></td><td class='n'>3</td></tr><tr><td><code>deploy/notify.sh</code></td><td class='n'>3</td></tr><tr><td><code>keys/id_rsa</code></td><td class='n'>1</td></tr><tr><td><code>app/github.py</code></td><td class='n'>1</td></tr><tr><td><code>web/session.js</code></td><td class='n'>1</td></tr></table></section>
+<section class="card wide"><h2>All findings (values redacted)</h2><div class="scroll"><table><tr><th>Severity</th><th>Rule</th><th>Location</th><th>Match</th></tr><tr><td class='critical'>critical</td><td>private-key</td><td><code>keys/id_rsa:1</code></td><td><code>----***********************----</code></td></tr><tr><td class='high'>high</td><td>aws-access-key</td><td><code>app/config.py:2</code></td><td><code>AKIA************2EPF</code></td></tr><tr><td class='high'>high</td><td>db-url-password</td><td><code>app/config.py:3</code></td><td><code>JBd0******L8dK</code></td></tr><tr><td class='high'>high</td><td>github-token</td><td><code>app/github.py:1</code></td><td><code>ghp_********************************SXpf</code></td></tr><tr><td class='high'>high</td><td>slack-token</td><td><code>deploy/notify.sh:1</code></td><td><code>xoxb**********************************wMFL</code></td></tr><tr><td class='high'>high</td><td>stripe-live-key</td><td><code>deploy/notify.sh:2</code></td><td><code>sk_l****************************Qwb8</code></td></tr><tr><td class='high'>high</td><td>google-api-key</td><td><code>deploy/notify.sh:3</code></td><td><code>AIza*******************************TAwR</code></td></tr><tr><td class='medium'>medium</td><td>hardcoded-password</td><td><code>app/config.py:4</code></td><td><code>Lzdo********hKtJ</code></td></tr><tr><td class='medium'>medium</td><td>jwt</td><td><code>web/session.js:1</code></td><td><code>eyJX********************************************************EEtf</code></td></tr></table></div></section>
+</main><footer>Generated by Codifyre AI Secretscan. Matched values are redacted and never stored.</footer>
+<script>
+const b=document.body,t=document.getElementById('theme-toggle');
+function get(){try{return localStorage.getItem('codifyre-theme')}catch(e){return null}}
+function put(v){try{localStorage.setItem('codifyre-theme',v)}catch(e){}}
+function lbl(){t.textContent=b.classList.contains('light')?'\u263E Dark':'\u2600 Light'}
+if(get()==='light')b.classList.add('light');
+lbl();
+t.addEventListener('click',function(){b.classList.toggle('light');put(b.classList.contains('light')?'light':'dark');lbl()});
+</script></body></html>
