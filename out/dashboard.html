@@ -217,6 +217,15 @@ main{align-items:start;}
 @media (max-width:640px){ main{grid-template-columns:1fr;} }
 .col{gap:24px;}
 .col i{border-radius:8px 8px 0 0;}
+
+/* grid items shrink so wide tables scroll inside their card instead of widening the page */
+main>*{min-width:0;}
+section{min-width:0;}
+.scroll{max-width:100%;}
+@media (max-width:640px){
+  th,td{white-space:normal; padding:10px 12px;}
+  .card,.panel,section{border-radius:18px;}
+}
 </style></head><body>
 <header><div class="brand"><div class="logo">C</div><div><div class="brand-name">Codifyre AI</div><div class="brand-sub">Secretscan</div></div></div><div class="spacer"></div><button class="toggle" id="theme-toggle" type="button">Dark mode</button></header>
 <main><div class="pagehead"><h1>Secret scan report</h1><p class="sub">sample_repo</p></div><section class="kpis"><div class='card kpi'><span class='muted'>Files scanned</span><b>6</b></div><div class='card kpi'><span class='muted'>Files skipped</span><b>1</b></div><div class='card kpi'><span class='muted'>Findings</span><b>9</b></div><div class='card kpi'><span class='muted'>Critical</span><b><span class='critical'>1</span></b></div><div class='card kpi'><span class='muted'>High</span><b><span class='high'>6</span></b></div><div class='card kpi'><span class='muted'>Medium</span><b><span class='medium'>2</span></b></div></section>
